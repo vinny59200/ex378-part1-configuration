@@ -8,13 +8,14 @@ import static org.hamcrest.CoreMatchers.is;
 
 @QuarkusTest
 class GreetingResourceTest {
-    @Test
-    void testHelloEndpoint() {
-        given()
-          .when().get("/hello")
-          .then()
-             .statusCode(200)
-             .body(is("Hello from Quarkus REST"));
-    }
 
+    @Test
+    void hello_returnsSettingsMapToString() {
+        given()
+            .when().get("/hello")
+            .then()
+            .statusCode(200)
+            // Matches LinkedHashMap insertion order from producer above
+            .body(is("{color=blue, size=42}"));
+    }
 }

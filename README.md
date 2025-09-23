@@ -1,5 +1,12 @@
 # ex378-part1-configuration
 
+## Question:
+Inject a map of configuration values using a prefix.
+
+## Explanation:
+MicroProfile Config does not support direct map injection, but you can use `@ConfigProperty` with dynamic keys or custom beans. Alternatively, iterate over keys starting with a prefix using `ConfigProvider.getConfig()`.
+
+
 This project uses Quarkus, the Supersonic Subatomic Java Framework.
 
 If you want to learn more about Quarkus, please visit its website: <https://quarkus.io/>.
