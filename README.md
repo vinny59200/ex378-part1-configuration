@@ -5,8 +5,9 @@ Create a configuration property for the application name and inject it into a CD
 
  ## Explanation:
  1. Add to application.properties:
- app.name=CloudNativeApp
+ `app.name=CloudNativeApp`
  2. Create a bean:
+ ```java
  @ApplicationScoped
  public class AppNameService {
       @Inject
@@ -16,6 +17,7 @@ Create a configuration property for the application name and inject it into a CD
         return appName;
       }
  }
+ ```
  3. Inject AppNameService into a REST endpoint or another bean to use it
 
 This project uses Quarkus, the Supersonic Subatomic Java Framework.
