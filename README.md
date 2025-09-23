@@ -4,6 +4,7 @@
  Use default values when a configuration property is missing
 
 ## Explanation: 
+```java
  @ApplicationScoped
  public class TimeoutService {
       @Inject
@@ -13,6 +14,7 @@
         return timeout;
       }
  }
+ ```
  This allows your app to run even if request.timeout is not in the config file
 
 This project uses Quarkus, the Supersonic Subatomic Java Framework.
