@@ -1,5 +1,20 @@
 # ex378-part1-configuration
 
+## Question:
+ Use default values when a configuration property is missing
+
+## Explanation: 
+ @ApplicationScoped
+ public class TimeoutService {
+      @Inject
+      @ConfigProperty(name = "request.timeout", defaultValue = "5000")
+      int timeout;
+      public int getTimeout() {
+        return timeout;
+      }
+ }
+ This allows your app to run even if request.timeout is not in the config file
+
 This project uses Quarkus, the Supersonic Subatomic Java Framework.
 
 If you want to learn more about Quarkus, please visit its website: <https://quarkus.io/>.
