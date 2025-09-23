@@ -1,4 +1,22 @@
 # ex378-part1-configuration
+## Question:
+ Inject a configuration property into a constructor using MicroProfile Config
+
+## Explanation:
+```java
+@ApplicationScoped
+ public class DatabaseService {
+      private final String jdbcUrl;
+      @Inject
+      public DatabaseService(@ConfigProperty(name = "db.url") String jdbcUrl) {
+        this.jdbcUrl = jdbcUrl;
+      }
+      public String getJdbcUrl() {
+        return jdbcUrl;
+      }
+ }
+ ```
+ Ensure db.url is defined in application.properties
 
 This project uses Quarkus, the Supersonic Subatomic Java Framework.
 
