@@ -1,5 +1,22 @@
 # ex378-part1-configuration
 
+## Question:
+ Externalize a boolean flag and use it to enable/disable a service method
+
+## Explanation:
+ 1. In application.properties:
+ feature.enabled=true
+  2. Inject the flag:
+ @ApplicationScoped
+ public class FeatureService {
+      @Inject
+      @ConfigProperty(name = "feature.enabled")
+      boolean enabled;
+      public String execute() {
+        return enabled ? "Feature is ON" : "Feature is OFF";
+      }
+ }
+ 
 This project uses Quarkus, the Supersonic Subatomic Java Framework.
 
 If you want to learn more about Quarkus, please visit its website: <https://quarkus.io/>.
