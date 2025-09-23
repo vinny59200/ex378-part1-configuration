@@ -1,5 +1,23 @@
 # ex378-part1-configuration
 
+## Question: 
+Create a configuration property for the application name and inject it into a CDI bean.
+
+ ## Explanation:
+ 1. Add to application.properties:
+ app.name=CloudNativeApp
+ 2. Create a bean:
+ @ApplicationScoped
+ public class AppNameService {
+      @Inject
+      @ConfigProperty(name = "app.name")
+      String appName;
+      public String getAppName() {
+        return appName;
+      }
+ }
+ 3. Inject AppNameService into a REST endpoint or another bean to use it
+
 This project uses Quarkus, the Supersonic Subatomic Java Framework.
 
 If you want to learn more about Quarkus, please visit its website: <https://quarkus.io/>.
