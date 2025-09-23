@@ -1,5 +1,24 @@
 # ex378-part1-configuration
 
+## Question:
+Inject a list of values from a comma-separated property.
+
+## Explanation:
+supported.locales=en,fr,de
+```java
+@ApplicationScoped
+public class LocaleService {
+@Inject
+@ConfigProperty(name = "supported.locales")
+List<String> locales;
+public List<String> getLocales() {
+return locales;
+}
+}
+```
+MicroProfile config automatically converts the string to List<String>.
+
+## Info:
 This project uses Quarkus, the Supersonic Subatomic Java Framework.
 
 If you want to learn more about Quarkus, please visit its website: <https://quarkus.io/>.
