@@ -1,4 +1,23 @@
 # ex378-part1-configuration
+## Question: 
+ Use a configuration property to control bean behavior via conditional logic.
+
+## Explanation:
+ 1. In application.properties:
+ `logging.verbose=false`
+ 2. In the service:
+ ```java
+ @ApplicationScoped
+ public class LoggerService {
+      @Inject
+      @ConfigProperty(name = "logging.verbose")
+      boolean verbose;
+      public void log(String message) {
+        if (verbose) System.out.println("[VERBOSE] " + message);
+      }
+ }
+ ```
+ 
 
 This project uses Quarkus, the Supersonic Subatomic Java Framework.
 
