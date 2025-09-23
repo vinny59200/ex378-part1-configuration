@@ -1,4 +1,21 @@
 # ex378-part1-configuration
+## Question: 
+ Inject a property into a JAX-RS resource class.
+
+## Explanation:
+```java
+ @Path("/env")
+ public class EnvResource {
+      @Inject
+      @ConfigProperty(name = "env.type")
+      String envType;
+      @GET
+      public String getEnv() {
+        return "Environment: " + envType;
+      }
+ }
+ ```
+ Declare env.type=dev in application.properties
 
 This project uses Quarkus, the Supersonic Subatomic Java Framework.
 
