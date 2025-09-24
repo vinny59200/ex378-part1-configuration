@@ -1,5 +1,23 @@
 # ex378-part1-configuration
 
+## Question: 
+ Inject configuration property into a Quarkus scheduler job
+
+## Explanation: 
+```java
+ @ApplicationScoped
+ public class SchedulerBean {
+      @Inject
+      @ConfigProperty(name = "job.message")
+      String message;
+      @Scheduled(every = "10s")
+      void run() {
+        System.out.println("Job says: " + message);
+      }
+ }
+```
+Define `job.message=Hello World`
+
 This project uses Quarkus, the Supersonic Subatomic Java Framework.
 
 If you want to learn more about Quarkus, please visit its website: <https://quarkus.io/>.
