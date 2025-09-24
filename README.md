@@ -1,13 +1,22 @@
 # ex378-part1-configuration
 
 ## Question: 
-
+Create a reusable config value class and inject it into multiple beans.
 
 ## Explanation: 
+ 1. @ApplicationScoped class:
 ```java
-
+ @ApplicationScoped
+ public class AppConfig {
+      @Inject
+      @ConfigProperty(name = "app.theme")
+      String theme;
+      public String getTheme() {
+        return theme;
+      }
+ }
 ```
-
+ 2. Inject AppConfig where needed.
 
 ## Info: 
 This project uses Quarkus, the Supersonic Subatomic Java Framework.
